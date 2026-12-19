@@ -173,11 +173,11 @@ module Linguist
       !binary?
     end
 
-    # Public: Is the blob a supported image format?
+    # Public: Does the blob have a supported image extension?
     #
     # Return true or false
     def image?
-      ['.png', '.jpg', '.jpeg', '.gif'].include?(extname.downcase)
+      %w[.bmp .gif .ico .jpeg .jpg .png .tif .tiff .webp].include?(extname.downcase)
     end
 
     # Public: Is the blob a supported 3D model format?
@@ -317,6 +317,7 @@ module Linguist
         i = j + $&.length
         c += 1
       end
+      i = data.length if c < n
       data[0...i].split(encoded_newlines_re, -1)
     end
 
@@ -342,6 +343,7 @@ module Linguist
         k = j + $&.length
         c += 1
       end
+      k = 0 if c < n
       r = data[k..-1].split(encoded_newlines_re, -1)
       r.pop if !no_eol
       r
